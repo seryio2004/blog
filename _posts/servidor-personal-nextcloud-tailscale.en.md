@@ -5,7 +5,7 @@ language: "en"
 excerpt: "Turning an old tower into a home server with Docker, centralized monitoring, remote access through Tailscale and Nextcloud using two independent drives."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-10-06T10:00:00.000Z"
-updatedDate: "2026-11-10T00:00:00.000Z"
+updatedDate: "2026-12-02T00:00:00.000Z"
 author:
   name: Sergio Rodriguez
   picture: "/assets/blog/authors/jj.jpeg"
@@ -745,5 +745,7 @@ Tailscale
 It is not a datacenter.
 
 But it is starting to look too serious to keep calling it "the old tower".
+
+In the follow-up post, I cover how this server evolved with new self-hosted tools and how I code on it from my phone in [Coding from my phone on a home server: T3 Code and Kanvas](/en/posts/servidor-domestico-t3code-kanvas-tailscale/).
 
 If you need to track multiple computers, see my [computer and RDP session monitoring system](/en/posts/rdp-session-monitoring/). Another use for an old laptop is a [phone-controlled media center with TV Remote](/en/posts/linux-tv-remote/).

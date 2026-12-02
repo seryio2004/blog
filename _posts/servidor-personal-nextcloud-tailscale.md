@@ -5,7 +5,7 @@ language: "es"
 excerpt: "Cómo convertir una torre vieja en un servidor doméstico con Docker, monitorización centralizada, acceso remoto con Tailscale y Nextcloud sobre dos discos independientes."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-10-06T10:00:00.000Z"
-updatedDate: "2026-11-10T00:00:00.000Z"
+updatedDate: "2026-12-02T00:00:00.000Z"
 author:
   name: Sergio Rodriguez
   picture: "/assets/blog/authors/jj.jpeg"
@@ -745,5 +745,7 @@ Tailscale
 No es un datacenter.
 
 Pero ya empieza a parecer demasiado serio para seguir llamándolo "la torre vieja".
+
+En la segunda parte cuento cómo evolucionó este servidor con nuevos servicios propios y cómo programo en él desde el móvil en [Programar desde el móvil en mi servidor: T3 Code y Kanvas](/posts/servidor-domestico-t3code-kanvas-tailscale/).
 
 Si necesitas vigilar varios ordenadores, cuento cómo desarrollé un [sistema de monitorización de equipos y sesiones RDP](/posts/rdp-session-monitoring/). Otra forma de aprovechar un portátil antiguo es convertirlo en un [centro multimedia controlado desde el móvil con TV Remote](/posts/linux-tv-remote/).
