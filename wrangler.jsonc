@@ -3,9 +3,24 @@
   "name": "blog",
   "compatibility_date": "2026-09-18",
 
+  // Only the analytics endpoint (/a/*) runs the Worker first. Everything else
+  // is served straight from Static Assets (with _redirects and trailing slashes).
+  "main": "./worker/index.ts",
+
   "assets": {
     "directory": "./out",
-    "html_handling": "force-trailing-slash"
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/a/*"]
+  },
+
+  // Visits and events for the Grafana dashboard (analytics/grafana).
+  "analytics_engine_datasets": [
+    { "binding": "STATS", "dataset": "blog_analytics" }
+  ],
+
+  "vars": {
+    "ALLOWED_HOSTS": "continuousdisintegration.com,www.continuousdisintegration.com"
   },
 
   "routes": [
