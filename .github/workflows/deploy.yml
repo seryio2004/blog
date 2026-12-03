@@ -29,7 +29,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # wrangler 4 needs Node.js 22.12 or later.
+          node-version: 22
           cache: npm
 
       - name: Instalar dependencias
@@ -47,11 +48,30 @@ jobs:
         continue-on-error: true
         run: curl -fsSL --retry 3 https://continuousdisintegration.com/sitemap.xml -o "$RUNNER_TEMP/previous-sitemap.xml"
 
+      # Sal secreta del identificador anónimo de visitante (worker/collect.ts).
+      # Se sube con el despliegue; sin el secreto, el Worker guarda las visitas
+      # pero no puede contar visitantes únicos.
+      - name: Preparar los secretos del Worker
+        env:
+          ANALYTICS_SALT: ${{ secrets.ANALYTICS_SALT }}
+        run: |
+          if [ -n "$ANALYTICS_SALT" ]; then
+            jq -n --arg salt "$ANALYTICS_SALT" '{ANALYTICS_SALT: $salt}' > "$RUNNER_TEMP/worker-secrets.json"
+          else
+            echo "::warning::Falta el secreto ANALYTICS_SALT: no se contarán visitantes únicos."
+            echo '{}' > "$RUNNER_TEMP/worker-secrets.json"
+          fi
+
       - name: Desplegar en Cloudflare
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --secrets-file ${{ runner.temp }}/worker-secrets.json
+
+      - name: Borrar los secretos temporales
+        if: always()
+        run: rm -f "$RUNNER_TEMP/worker-secrets.json"
 
       # Avisa a Bing, Yandex, Seznam y Naver de las URLs nuevas, modificadas o eliminadas.
       - name: Avisar a IndexNow

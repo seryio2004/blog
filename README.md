@@ -5,7 +5,7 @@ escriben en Markdown y se publican mediante la exportación estática de Next.js
 
 ## Desarrollo
 
-Se requiere Node.js 20.9 o superior.
+Se requiere Node.js 22.12 o superior (lo exige `wrangler`).
 
 ```bash
 npm install
@@ -179,17 +179,51 @@ layouts raíz, el 404 global está en
 ## Cloudflare Workers
 
 El blog se publica solo en Cloudflare. [`wrangler.jsonc`](./wrangler.jsonc)
-publica la exportación estática de `out/` en la raíz del Worker, y el workflow
+publica la exportación estática de `out/` en la raíz del Worker. El código del
+Worker ([`worker/`](./worker/)) solo se ejecuta para `/a/*` (la analítica); el
+resto de peticiones las sirve Static Assets directamente. El workflow
 [`deploy.yml`](./.github/workflows/deploy.yml) ejecuta `npm ci`,
 `npm run build` y el despliegue en cada push a `main`. Las redirecciones 301
 están en [`public/_redirects`](./public/_redirects).
 
 El workflow necesita los secretos `CLOUDFLARE_API_TOKEN` y
-`CLOUDFLARE_ACCOUNT_ID` para publicar.
+`CLOUDFLARE_ACCOUNT_ID` para publicar, y `ANALYTICS_SALT` para la analítica
+(ver abajo).
 
-### Analítica
+Para probar el sitio compilado con el Worker en local:
 
-Se usa Cloudflare Web Analytics (sin cookies). Crea el sitio en el panel de
+```bash
+npm run build
+npm run preview   # http://localhost:8787
+```
+
+### Analítica propia (Workers Analytics Engine + Grafana)
+
+[`src/instrumentation-client.ts`](./src/instrumentation-client.ts) envía al
+Worker (`POST /a/e`) las páginas vistas, el % de lectura de cada artículo, el
+tiempo visible en la página y los clics en elementos marcados con
+`data-analytics="<evento>"` (y opcionalmente `data-analytics-detail`), en
+enlaces externos y en los botones de copiar código. El Worker descarta bots y
+peticiones de otros dominios y guarda cada evento en el dataset
+`blog_analytics` de Workers Analytics Engine. No usa cookies ni guarda IPs: los
+visitantes únicos se cuentan con un hash diario de IP + navegador con una sal
+secreta. La disposición de columnas está documentada en
+[`worker/collect.ts`](./worker/collect.ts).
+
+- **Sal secreta:** crea el secreto del repositorio `ANALYTICS_SALT` con el
+  resultado de `openssl rand -hex 32`. El workflow lo sube con cada despliegue.
+- **Excluir tus visitas:** abre cualquier página con `?analytics=off` en cada
+  navegador o móvil que uses (`?analytics=on` lo deshace).
+- **Ver los datos:** el panel de Grafana y su fuente de datos están en
+  [`analytics/grafana/`](./analytics/grafana/).
+- **Depurar en local:** con `npm run preview`, la cabecera `X-Analytics` de cada
+  petición a `/a/e` indica qué se guardaría o por qué se descarta.
+- Analytics Engine guarda los datos 90 días (plan gratuito: 100.000 eventos y
+  10.000 consultas al día).
+
+### Cloudflare Web Analytics
+
+Convive con la analítica propia. Se usa Cloudflare Web Analytics (sin cookies). Crea el sitio en el panel de
 Cloudflare (**Analytics & Logs → Web Analytics → Add a site**), copia el token
 del fragmento JavaScript y guárdalo como **variable** del repositorio
 `CF_WEB_ANALYTICS_TOKEN` (Settings → Secrets and variables → Actions →
