@@ -1,0 +1,1625 @@
+{
+  "uid": "blog-analytics",
+  "title": "Blog · Continuous Disintegration",
+  "description": "Visitas y eventos del blog desde Workers Analytics Engine (dataset blog_analytics). Generado desde el repo del blog: analytics/grafana.",
+  "tags": [
+    "blog",
+    "cloudflare"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "",
+  "schemaVersion": 41,
+  "version": 1,
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Blog",
+      "type": "link",
+      "url": "https://continuousdisintegration.com/",
+      "targetBlank": true,
+      "icon": "external link"
+    }
+  ],
+  "panels": [
+    {
+      "type": "row",
+      "title": "Resumen del periodo",
+      "id": 1,
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "title": "Páginas vistas",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT SUM(_sample_interval) AS pageviews FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview'",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 2,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Visitas",
+      "description": "Entradas al blog: cargas de página que no vienen del propio blog.",
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT SUM(_sample_interval * double3) AS visits FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview'",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 3,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Visitantes únicos",
+      "description": "Identificador anónimo que cambia cada día (UTC): en periodos de varios días es la suma de visitantes únicos diarios.",
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT count(DISTINCT blob9) AS visitors FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND blob9 != ''",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 4,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Páginas por visita",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT SUM(_sample_interval) / SUM(_sample_interval * double3) AS pages_per_visit FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview'",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 5,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Tiempo medio por página",
+      "description": "Segundos con la pestaña visible, divididos entre las páginas vistas.",
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT sumIf(_sample_interval * double2, blob1 = 'engaged') / sumIf(_sample_interval, blob1 = 'pageview') AS seconds FROM blog_analytics WHERE $timeFilter",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 6,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Leen hasta el final",
+      "description": "Lecturas al 100 % entre páginas vistas de artículos.",
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT sumIf(_sample_interval, blob1 = 'read' AND double2 = 100) / sumIf(_sample_interval, blob1 = 'pageview' AND blob2 LIKE '%/posts/%') AS ratio FROM blog_analytics WHERE $timeFilter",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      },
+      "id": 7,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Tráfico",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 8
+      },
+      "interval": "1h",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT $timeSeries AS t, SUM(_sample_interval) AS pageviews FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY t ORDER BY t",
+          "rawQuery": true,
+          "format": "time_series",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT $timeSeries AS t, SUM(_sample_interval * double3) AS visits FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY t ORDER BY t",
+          "rawQuery": true,
+          "format": "time_series",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT $timeSeries AS t, count(DISTINCT blob9) AS visitors FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND blob9 != '' GROUP BY t ORDER BY t",
+          "rawQuery": true,
+          "format": "time_series",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "barAlignment": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pageviews"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Páginas vistas"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visits"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitas"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visitors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitantes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 8,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "row",
+      "title": "Contenido",
+      "id": 9,
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "title": "Páginas más vistas",
+      "description": "Lectura: % de páginas vistas que llegan a la mitad y al final del artículo.",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 16,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob2 AS page, sumIf(_sample_interval, blob1 = 'pageview') AS views, count(DISTINCT blob9) AS visitors, sumIf(_sample_interval * double2, blob1 = 'engaged') / sumIf(_sample_interval, blob1 = 'pageview') AS avg_seconds, sumIf(_sample_interval, blob1 = 'read' AND double2 = 50) / sumIf(_sample_interval, blob1 = 'pageview') AS read_50, sumIf(_sample_interval, blob1 = 'read' AND double2 = 100) / sumIf(_sample_interval, blob1 = 'pageview') AS read_100 FROM blog_analytics WHERE $timeFilter AND blob1 IN ('pageview', 'engaged', 'read') GROUP BY page HAVING views > 0 ORDER BY views DESC LIMIT 50",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "page"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Página"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "views"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Vistas"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visitors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitantes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "avg_seconds"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Tiempo medio"
+              },
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_50"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Lee 50 %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_100"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Lee 100 %"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "sortBy": []
+      },
+      "id": 10,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Páginas de entrada",
+      "description": "Dónde empiezan las visitas.",
+      "gridPos": {
+        "x": 16,
+        "y": 14,
+        "w": 8,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob2 AS page, SUM(_sample_interval * double3) AS visits FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND double3 = 1 GROUP BY page ORDER BY visits DESC LIMIT 25",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "page"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Página"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visits"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitas"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "sortBy": []
+      },
+      "id": 11,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Profundidad de lectura",
+      "description": "Lecturas de artículos que llegan al 25, 50, 75 y 100 %.",
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT $timeSeries AS t, sumIf(_sample_interval, double2 = 25) AS read_25, sumIf(_sample_interval, double2 = 50) AS read_50, sumIf(_sample_interval, double2 = 75) AS read_75, sumIf(_sample_interval, double2 = 100) AS read_100 FROM blog_analytics WHERE $timeFilter AND blob1 = 'read' GROUP BY t ORDER BY t",
+          "rawQuery": true,
+          "format": "time_series",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_25"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "25 %"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_50"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "50 %"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_75"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "75 %"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read_100"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "100 %"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 12,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "piechart",
+      "title": "Idioma",
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob3 AS locale, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY locale ORDER BY views DESC",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "pieType": "donut",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 13,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "row",
+      "title": "De dónde llegan",
+      "id": 14,
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "title": "Referrers",
+      "description": "Dominio desde el que se entra (sin incluir el tráfico directo).",
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob4 AS referrer, SUM(_sample_interval * double3) AS visits FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND double3 = 1 AND blob4 != '' GROUP BY referrer ORDER BY visits DESC LIMIT 25",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "referrer"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Origen"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visits"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitas"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "sortBy": []
+      },
+      "id": 15,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Campañas (UTM)",
+      "description": "Enlaces con ?utm_source=… (o ?ref=…).",
+      "gridPos": {
+        "x": 8,
+        "y": 35,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob10 AS source, blob11 AS medium, blob12 AS campaign, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND blob10 != '' GROUP BY source, medium, campaign ORDER BY views DESC LIMIT 25",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "source"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Fuente"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "medium"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Medio"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "campaign"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Campaña"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "views"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Vistas"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "sortBy": []
+      },
+      "id": 16,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Países",
+      "description": "",
+      "gridPos": {
+        "x": 16,
+        "y": 35,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob5 AS country, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' AND blob5 != '' GROUP BY country ORDER BY views DESC LIMIT 15",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e95420"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "xTickLabelMaxLength": 40,
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 17,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "row",
+      "title": "Dispositivos",
+      "id": 18,
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "piechart",
+      "title": "Dispositivo",
+      "gridPos": {
+        "x": 0,
+        "y": 46,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob6 AS device, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY device ORDER BY views DESC",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "pieType": "donut",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 19,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "piechart",
+      "title": "Navegador",
+      "gridPos": {
+        "x": 8,
+        "y": 46,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob7 AS browser, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY browser ORDER BY views DESC",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "pieType": "donut",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 20,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "piechart",
+      "title": "Sistema operativo",
+      "gridPos": {
+        "x": 16,
+        "y": 46,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob8 AS os, SUM(_sample_interval) AS views FROM blog_analytics WHERE $timeFilter AND blob1 = 'pageview' GROUP BY os ORDER BY views DESC",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "pieType": "donut",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 21,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "row",
+      "title": "Interacción",
+      "id": 22,
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 54,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Eventos",
+      "description": "Compartir, seguir, cambio de idioma, promociones, enlaces externos, copiar código…",
+      "gridPos": {
+        "x": 0,
+        "y": 55,
+        "w": 12,
+        "h": 10
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT $timeSeries AS t, blob1 AS event, SUM(_sample_interval) AS events FROM blog_analytics WHERE $timeFilter AND blob1 NOT IN ('pageview', 'engaged', 'read') GROUP BY t, event ORDER BY t",
+          "rawQuery": true,
+          "format": "time_series",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "lineWidth": 1,
+            "barAlignment": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 23,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Detalle de eventos",
+      "description": "share · follow (rss/email/x) · language · promo (tarjeta:enlace) · social · outbound · code_copy · rss_copy · rss_xml",
+      "gridPos": {
+        "x": 12,
+        "y": 55,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "blog-analytics"
+          },
+          "query": "SELECT blob1 AS event, blob13 AS detail, SUM(_sample_interval) AS events, count(DISTINCT blob9) AS visitors FROM blog_analytics WHERE $timeFilter AND blob1 NOT IN ('pageview', 'engaged', 'read') GROUP BY event, detail ORDER BY events DESC LIMIT 50",
+          "rawQuery": true,
+          "format": "table",
+          "dateTimeColDataType": "timestamp",
+          "dateTimeType": "DATETIME",
+          "table": "blog_analytics",
+          "database": "",
+          "intervalFactor": 1,
+          "round": "0s",
+          "extrapolate": false,
+          "skip_comments": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "event"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Evento"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "detail"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Detalle"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "events"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Veces"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "visitors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Visitantes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "sortBy": []
+      },
+      "id": 24,
+      "datasource": {
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "blog-analytics"
+      }
+    }
+  ]
+}

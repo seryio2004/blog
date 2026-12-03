@@ -1,0 +1,22 @@
+# Workers Analytics Engine (dataset blog_analytics) through its SQL API,
+# with the ClickHouse plugin from Altinity, as Cloudflare recommends:
+# https://developers.cloudflare.com/analytics/analytics-engine/grafana/
+#
+# CF_ACCOUNT_ID and CF_ANALYTICS_TOKEN come from the Grafana container's
+# environment (~/monitoring/.env). The token only needs
+# Account → Account Analytics → Read.
+apiVersion: 1
+
+datasources:
+  - name: Blog analytics (Cloudflare)
+    uid: blog-analytics
+    type: vertamedia-clickhouse-datasource
+    access: proxy
+    url: https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/analytics_engine/sql
+    editable: false
+    jsonData:
+      # The SQL API takes the query in the body of a POST request.
+      usePOST: true
+      httpHeaderName1: Authorization
+    secureJsonData:
+      httpHeaderValue1: Bearer ${CF_ANALYTICS_TOKEN}
