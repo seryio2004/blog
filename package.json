@@ -8,7 +8,7 @@
     "seo:search-console": "python3 scripts/analyze_search_console.py",
     "start": "next start",
     "test:worker": "node --import tsx --test worker/*.test.ts",
-    "preview": "wrangler dev --var ALLOWED_HOSTS:localhost,127.0.0.1"
+    "preview": "wrangler dev --var ALLOWED_HOSTS:continuousdisintegration.com,localhost,127.0.0.1 --var ANALYTICS_SALT:local --var ANALYTICS_DEBUG:1"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

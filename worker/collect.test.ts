@@ -31,6 +31,11 @@ describe("parseBeacon", () => {
     });
   });
 
+  it("adds the trailing slash the site uses to page paths", () => {
+    assert.equal(parseBeacon(JSON.stringify({ p: "/posts/a" }), hosts)?.path, "/posts/a/");
+    assert.equal(parseBeacon(JSON.stringify({ p: "/feed.xml" }), hosts)?.path, "/feed.xml");
+  });
+
   it("treats the blog's own pages as internal referrers", () => {
     const beacon = parseBeacon(JSON.stringify({ p: "/en/", k: "nav", r: "https://continuousdisintegration.com/" }), hosts);
     assert.equal(beacon?.referrerHost, "");

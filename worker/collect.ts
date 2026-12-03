@@ -120,7 +120,9 @@ export function parseBeacon(body: string, hosts: Set<string>): Beacon | null {
 
   const rawPath = text(input.p, 300);
   if (!rawPath.startsWith("/") || rawPath.startsWith("//")) return null;
-  const path = rawPath.split(/[?#]/, 1)[0] || "/";
+  // The site uses trailing slashes; client navigations may report pages without one.
+  let path = rawPath.split(/[?#]/, 1)[0] || "/";
+  if (!path.endsWith("/") && !/\.[a-z0-9]+$/i.test(path)) path += "/";
 
   const locale = input.l === "es" || input.l === "en" ? input.l : "";
 

@@ -69,6 +69,7 @@ export function ShareButton({
     <button
       type="button"
       className="article-share-button"
+      data-analytics="share"
       data-state={state}
       onClick={handleShare}
       aria-label={text.aria}

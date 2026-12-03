@@ -26,8 +26,8 @@ export function RssSubscribe({ url, xmlHref, locale }: { url: string; xmlHref: s
   return <div className="rss-subscribe">
     <label htmlFor={`rss-url-${locale}`}>{text.label}</label>
     <input id={`rss-url-${locale}`} type="text" value={url} readOnly spellCheck={false} onFocus={(event) => event.currentTarget.select()} />
-    <button type="button" className="button button--dark" onClick={copy} disabled={busy}>{status === "copied" ? text.copied : text.copy}<span aria-hidden="true">{status === "copied" ? "✓" : "→"}</span></button>
+    <button type="button" className="button button--dark" data-analytics="rss_copy" onClick={copy} disabled={busy}>{status === "copied" ? text.copied : text.copy}<span aria-hidden="true">{status === "copied" ? "✓" : "→"}</span></button>
     <p role="status">{status === "error" ? text.error : text.hint}</p>
-    <a className="text-link" href={xmlHref}>{text.xml}<span aria-hidden="true"> ↗</span></a>
+    <a className="text-link" href={xmlHref} data-analytics="rss_xml">{text.xml}<span aria-hidden="true"> ↗</span></a>
   </div>;
 }
