@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="system-ui, -apple-system, 'Segoe UI', Ubuntu, sans-serif" role="img" aria-label="RAM en reposo por servicio">
+<rect width="800" height="360" fill="#f2f1eb"/>
+<text x="24" y="34" font-size="20" font-weight="600" fill="#11110f">RAM en reposo por servicio</text>
+<text x="24" y="58" font-size="13" fill="#6d6d65">MB, medidos tras 17 horas de uso normal · Ryzen 5 2600 con 16 GB</text>
+<text x="198" y="107" font-size="14" fill="#11110f" text-anchor="end">Nextcloud (Apache + PHP)</text>
+<path d="M210,92 h479.3 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-479.3 z" fill="#257de0"/>
+<text x="701.3" y="107" font-size="14" font-weight="600" fill="#11110f">232 MB</text>
+<text x="210" y="128" font-size="12" fill="#6d6d65">~85 MB del proceso, el resto es caché</text>
+<text x="198" y="155" font-size="14" fill="#11110f" text-anchor="end">PostgreSQL</text>
+<path d="M210,140 h235.6 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-235.6 z" fill="#257de0"/>
+<text x="457.6" y="155" font-size="14" font-weight="600" fill="#11110f">115 MB</text>
+<text x="198" y="203" font-size="14" fill="#11110f" text-anchor="end">tailscaled</text>
+<path d="M210,188 h85.6 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-85.6 z" fill="#257de0"/>
+<text x="307.6" y="203" font-size="14" font-weight="600" fill="#11110f">43 MB</text>
+<text x="198" y="251" font-size="14" fill="#11110f" text-anchor="end">Redis</text>
+<path d="M210,236 h21.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-21.0 z" fill="#257de0"/>
+<text x="243.0" y="251" font-size="14" font-weight="600" fill="#11110f">12 MB</text>
+<text x="198" y="299" font-size="14" fill="#11110f" text-anchor="end">nextcloud-cron</text>
+<path d="M210,284 h16.8 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-16.8 z" fill="#257de0"/>
+<text x="238.8" y="299" font-size="14" font-weight="600" fill="#11110f">10 MB</text>
+<text x="210" y="320" font-size="12" fill="#6d6d65">pico de 160 MB en cada tarea</text>
+<line x1="210" x2="210" y1="80" y2="316" stroke="#6d6d65" stroke-width="1"/>
+</svg>

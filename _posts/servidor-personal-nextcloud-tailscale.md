@@ -636,6 +636,8 @@ nextcloud-redis           0,78 %                 ~12 MB
 tailscaled                0,07 %                 ~43 MB (pico de 50 MB)
 ```
 
+![Gráfico de barras de la RAM en reposo por servicio: Nextcloud 232 MB, PostgreSQL 115 MB, tailscaled 43 MB, Redis 12 MB y nextcloud-cron 10 MB](/assets/blog/servidor-personal-nextcloud-tailscale/ram-reposo-es.svg)
+
 Casi toda la memoria del contenedor `nextcloud` es caché de archivos que el kernel puede liberar; PHP y Apache ocupan unos 85 MB.
 
 El reposo dice poco de los peores momentos, así que también medí una tarea pesada: volver a escanear todos los archivos con `occ files:scan --all`. Recorrer 118 712 archivos y 9120 carpetas tardó 2 minutos y 13 segundos:
@@ -646,6 +648,8 @@ nextcloud (Apache + PHP)  63 %                   ~100 %        ~430 MB
 nextcloud-db (PostgreSQL) 11 %                   41 %          ~80 MB
 nextcloud-redis           19 %                   45 %          ~8 MB
 ```
+
+![Gráfico de líneas de la CPU durante el escaneo: Nextcloud oscila entre el 40 % y el 100 % de un núcleo, con una media del 63 %, mientras Redis se queda en el 19 % y PostgreSQL en el 11 %](/assets/blog/servidor-personal-nextcloud-tailscale/cpu-escaneo-es.svg)
 
 El contenedor `nextcloud` no pasó nunca de un núcleo: el escaneo corre en un solo proceso de PHP, así que los demás núcleos quedan libres para el resto del servidor.
 
