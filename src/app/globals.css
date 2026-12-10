@@ -14,9 +14,9 @@
   --ubuntu-orange: #e95420;
   --white: #fbfaf4;
   /* Depth: soft, diffuse shadows by height instead of hard offsets. */
-  --elevation-low: 0 1px 2px rgba(17, 17, 15, .06), 0 8px 20px -12px rgba(17, 17, 15, .28);
-  --elevation-dark: 0 1px 2px rgba(17, 17, 15, .1), 0 12px 28px -10px rgba(48, 10, 36, .38);
-  --elevation-float: 0 2px 4px rgba(17, 17, 15, .08), 0 20px 44px -14px rgba(17, 17, 15, .38);
+  --elevation-low: 0 2px 4px rgba(17, 17, 15, .06), 0 14px 30px -10px rgba(17, 17, 15, .26);
+  --elevation-dark: 0 4px 8px rgba(48, 10, 36, .14), 0 24px 48px -14px rgba(48, 10, 36, .5);
+  --elevation-float: 0 6px 12px rgba(17, 17, 15, .1), 0 32px 64px -18px rgba(17, 17, 15, .42);
   --edge: 4px;
 }
 
