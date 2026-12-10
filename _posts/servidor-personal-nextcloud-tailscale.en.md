@@ -17,6 +17,8 @@ For quite a while, I had a tower PC that did little more than take up space. It 
 
 So I decided to turn it into my personal server.
 
+If you only want to know whether Tailscale and Nextcloud use a lot of resources, the short answer is no: [the figures measured on this server](#how-many-resources-do-tailscale-and-nextcloud-use) are further down.
+
 The idea was not to build a huge *homelab* or fill Docker with services just for the sake of it. I wanted something useful in everyday life: centralized storage, access to my files away from home, monitoring for my machines, self-hosted services and a foundation for deploying projects.
 
 For now, the result looks something like this:
@@ -625,20 +627,11 @@ Very few, at least with my usage: while idle, the whole Nextcloud stack averages
 
 I measured it in December 2026 on this server: a 2018 AMD Ryzen 5 2600 (6 cores, 12 threads) with 16 GB of RAM. Nextcloud has two accounts, 172 MB in its primary directory and about 119,000 files on the USB drive mounted as external storage.
 
-These figures come from the CPU counters of each container and of the `tailscaled` process over 17 hours of normal use:
-
-```text
-Service                   Avg. CPU (1 core)   RAM
-nextcloud (Apache + PHP)  0.06%               ~230 MB
-nextcloud-cron            0.11%               ~10 MB (160 MB peak while a job runs)
-nextcloud-db (PostgreSQL) 0.42%               ~115 MB
-nextcloud-redis           0.78%               ~12 MB
-tailscaled                0.07%               ~43 MB (50 MB peak)
-```
+These figures come from the counters of each container and of the `tailscaled` process after 17 hours of normal use. On average, Redis uses 0.78% of one core, PostgreSQL 0.42%, the Nextcloud cron 0.11%, Tailscale 0.07% and Nextcloud itself (Apache and PHP) 0.06%. This is the RAM each one holds:
 
 ![Bar chart of idle RAM per service: Nextcloud 232 MB, PostgreSQL 115 MB, tailscaled 43 MB, Redis 12 MB and nextcloud-cron 10 MB](/assets/blog/servidor-personal-nextcloud-tailscale/ram-reposo-en.svg)
 
-Most of the memory in the `nextcloud` container is file cache that the kernel can reclaim; PHP and Apache themselves hold about 85 MB.
+Most of the memory in the `nextcloud` container is file cache that the kernel can reclaim; PHP and Apache themselves hold about 85 MB. Tailscale never went above 50 MB.
 
 Idle usage says little about the bad moments, so I also measured a heavy task: rescanning every file with `occ files:scan --all`. Going through 118,712 files and 9,120 folders took 2 minutes and 13 seconds:
 
@@ -649,7 +642,7 @@ nextcloud-db (PostgreSQL) 11%                 41%        ~80 MB
 nextcloud-redis           19%                 45%        ~8 MB
 ```
 
-![Line chart of CPU during the file scan: Nextcloud stays between 40% and 100% of one core, averaging 63%, while Redis averages 19% and PostgreSQL 11%](/assets/blog/servidor-personal-nextcloud-tailscale/cpu-escaneo-en.svg)
+![Line chart of CPU during the file scan: Nextcloud hits 100% of one core several times and briefly drops close to 0, averaging 63%; Redis averages 19% and PostgreSQL 11%](/assets/blog/servidor-personal-nextcloud-tailscale/cpu-escaneo-en.svg)
 
 The `nextcloud` container never went beyond one core: the scan runs in a single PHP process, so the other cores stay free for the rest of the server.
 

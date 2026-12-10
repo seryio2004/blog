@@ -2,7 +2,7 @@ import { remark } from "remark";
 import html from "remark-html";
 import hljs from "highlight.js";
 import { visit } from "unist-util-visit";
-import type { Code, Image } from "mdast";
+import type { Code, Heading, Image } from "mdast";
 import type { Locale } from "./i18n";
 import { existsSync } from "fs";
 import { join } from "path";
@@ -12,6 +12,24 @@ const mediaLabels = {
   es: { image: "FOTO PENDIENTE", video: "VÍDEO PENDIENTE", model: "MODELO 3D PENDIENTE", model3d: "Modelo 3D", photo: "FOTO", zoom: "Ampliar foto", photos: "~/fotos/", videos: "~/vídeos/", hint: "Arrastra para girar · rueda o pellizco para acercar", download: "Descargar STL", loading: "Cargando modelo…", error: "No se pudo cargar el modelo 3D" },
   en: { image: "PHOTO PENDING", video: "VIDEO PENDING", model: "3D MODEL PENDING", model3d: "3D model", photo: "PHOTO", zoom: "Enlarge photo", photos: "~/photos/", videos: "~/videos/", hint: "Drag to rotate · scroll or pinch to zoom", download: "Download STL", loading: "Loading model…", error: "Could not load the 3D model" },
 } as const;
+
+function headingText(node: Heading) {
+  let text = "";
+  visit(node, (child) => {
+    if (child.type === "text" || child.type === "inlineCode") text += child.value;
+  });
+  return text;
+}
+
+// "¿Cuántos recursos consumen Tailscale y Nextcloud?" -> "cuantos-recursos-consumen-tailscale-y-nextcloud"
+function headingId(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 function mediaKind(src: string) {
   if (/\.(mp4|webm)$/i.test(src)) return "video" as const;
@@ -130,6 +148,18 @@ export default async function markdownToHtml(markdown: string, locale: Locale = 
         };
       });
     })
+    .use(() => (tree) => {
+      // Section headings get an id so any section can be linked: /posts/slug/#section-title
+      const used = new Set<string>();
+      visit(tree, "heading", (node: Heading) => {
+        if (node.depth < 2 || node.depth > 3) return;
+        const base = headingId(headingText(node)) || "section";
+        let id = base;
+        for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+        used.add(id);
+        node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
+      });
+    })
     .use(html)
     .process(markdown);
   let blockIndex = 0;
@@ -142,6 +172,8 @@ export default async function markdownToHtml(markdown: string, locale: Locale = 
         // A standalone image owns its paragraph; inline ones keep the surrounding tags.
         return open && close ? media : `${open ?? ""}${media}${close ?? ""}`;
       })
+    // remark-html's sanitizer prefixes ids with "user-content-"; heading anchors keep their plain id.
+    .replace(/<(h[23]) id="user-content-/g, '<$1 id="')
     .replace(/<img\b/g, '<img loading="lazy" decoding="async"')
     .replace(/<pre><code(?:\s[^>]*)?>[\s\S]*?<\/code><\/pre>/g, (original) => {
       const node = blocks[blockIndex++];
