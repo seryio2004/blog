@@ -1,8 +1,8 @@
 ---
-title: "Python package versioning: SemVer, Git and PEP 440"
+title: "Python versioning: PEP 440 vs SemVer, Git tags and changelog"
 section: "Python"
 language: "en"
-excerpt: "A practical guide to Semantic Versioning, Python package versions, Git tags and changelogs."
+excerpt: "How to version a Python package: PEP 440 versus SemVer, when to bump major, minor or patch, how to tag releases in Git and keep a changelog."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-08-26T05:35:07.322Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

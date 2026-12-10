@@ -1,11 +1,11 @@
 ---
-title: "Home server with Docker, Tailscale and Nextcloud"
+title: "Nextcloud with Tailscale on an old PC: Docker home server"
 section: "Infrastructure"
 language: "en"
-excerpt: "Turning an old tower into a home server with Docker, centralized monitoring, remote access through Tailscale and Nextcloud using two independent drives."
+excerpt: "Run Nextcloud and Tailscale on an old PC with Docker: remote access without opening router ports, two drives for your files and Prometheus to watch resources."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-10-06T10:00:00.000Z"
-updatedDate: "2026-12-02T00:00:00.000Z"
+updatedDate: "2026-12-10T00:00:00.000Z"
 author:
   name: Sergio Rodriguez
   picture: "/assets/blog/authors/jj.jpeg"
@@ -616,6 +616,53 @@ Separating the HDD and USB gives me two destinations, but by itself it does not 
 I still need to automate a backup system. For Nextcloud, it must cover the database, primary data, configuration and any custom apps or themes, as well as the USB files I want to preserve. The [Nextcloud backup guide](https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html) details those elements and the use of maintenance mode to avoid inconsistencies.
 
 I want to keep at least one copy outside this machine and verify that I can restore it. A persistent volume lets me recreate a container; recovering a complete installation also requires retaining its data and database.
+
+---
+
+## How many resources do Tailscale and Nextcloud use?
+
+Very few, at least with my usage: while idle, the whole Nextcloud stack averages less than 2% of one CPU core and about 370 MB of RAM, and Tailscale stays under 0.1% of a core and 45 MB of RAM.
+
+I measured it in December 2026 on this server: a 2018 AMD Ryzen 5 2600 (6 cores, 12 threads) with 16 GB of RAM. Nextcloud has two accounts, 172 MB in its primary directory and about 119,000 files on the USB drive mounted as external storage.
+
+These figures come from the CPU counters of each container and of the `tailscaled` process over 17 hours of normal use:
+
+```text
+Service                   Avg. CPU (1 core)   RAM
+nextcloud (Apache + PHP)  0.06%               ~230 MB
+nextcloud-cron            0.11%               ~10 MB (160 MB peak while a job runs)
+nextcloud-db (PostgreSQL) 0.42%               ~115 MB
+nextcloud-redis           0.78%               ~12 MB
+tailscaled                0.07%               ~43 MB (50 MB peak)
+```
+
+Most of the memory in the `nextcloud` container is file cache that the kernel can reclaim; PHP and Apache themselves hold about 85 MB.
+
+Idle usage says little about the bad moments, so I also measured a heavy task: rescanning every file with `occ files:scan --all`. Going through 118,712 files and 9,120 folders took 2 minutes and 13 seconds:
+
+```text
+Service                   Avg. CPU (1 core)   Peak CPU   Peak RAM
+nextcloud (Apache + PHP)  63%                 ~100%      ~430 MB
+nextcloud-db (PostgreSQL) 11%                 41%        ~80 MB
+nextcloud-redis           19%                 45%        ~8 MB
+```
+
+The `nextcloud` container never went beyond one core: the scan runs in a single PHP process, so the other cores stay free for the rest of the server.
+
+What I have not measured yet:
+
+- **Tailscale while moving large files.** WireGuard encrypts every packet, so its CPU usage grows with throughput. The figures above are for a mostly quiet connection.
+- **Preview generation** when uploading many photos from the phone, which is usually the most expensive Nextcloud job.
+- **Several clients syncing at the same time.**
+
+To check it on your own server:
+
+```bash
+docker stats --no-stream
+ps -C tailscaled -o rss,cputime,etime
+```
+
+Node Exporter only gives machine-wide metrics. To keep a history per container in Prometheus, I will need to add cAdvisor.
 
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "Mando para TV en Linux: controla un portátil desde el móvil"
+title: "Mando para TV en Linux: tu móvil controla un portátil"
 section: "Proyectos"
 language: "es"
-excerpt: "Cómo reutilicé un Lenovo G580 como centro multimedia controlado desde el móvil con FastAPI, Docker, Chrome, Playwright y ydotoold."
+excerpt: "Convierte un portátil viejo con Linux conectado a la tele en un centro multimedia que controlas desde el móvil: abre YouTube o Netflix y mueve el ratón."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-09-22T19:07:58.000Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

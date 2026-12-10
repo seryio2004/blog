@@ -1,11 +1,11 @@
 ---
-title: "Servidor doméstico con Docker, Tailscale y Nextcloud"
+title: "Nextcloud con Tailscale en un PC viejo: servidor con Docker"
 section: "Infraestructura"
 language: "es"
-excerpt: "Cómo convertir una torre vieja en un servidor doméstico con Docker, monitorización centralizada, acceso remoto con Tailscale y Nextcloud sobre dos discos independientes."
+excerpt: "Monta Nextcloud y Tailscale en un PC viejo con Docker: acceso remoto sin abrir puertos, dos discos para tus archivos y Prometheus para vigilar los recursos."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-10-06T10:00:00.000Z"
-updatedDate: "2026-12-02T00:00:00.000Z"
+updatedDate: "2026-12-10T00:00:00.000Z"
 author:
   name: Sergio Rodriguez
   picture: "/assets/blog/authors/jj.jpeg"
@@ -616,6 +616,53 @@ Separar el HDD y el USB me da dos destinos, pero no protege por sí solo frente 
 Todavía tengo pendiente automatizar un sistema de backup. Para Nextcloud debe cubrir la base de datos, los datos principales, la configuración y las aplicaciones o temas propios, además de los archivos del USB que quiera conservar. La [guía de copias de seguridad de Nextcloud](https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html) detalla esos elementos y el uso del modo de mantenimiento para evitar inconsistencias.
 
 Quiero guardar al menos una copia fuera de esta máquina y comprobar que puedo restaurarla. Tener un volumen persistente me permite recrear un contenedor; recuperar una instalación completa exige conservar también sus datos y su base de datos.
+
+---
+
+## ¿Cuántos recursos consumen Tailscale y Nextcloud?
+
+Muy pocos, al menos con mi uso: en reposo, todo Nextcloud se queda de media por debajo del 2 % de un núcleo y en unos 370 MB de RAM, y Tailscale no llega al 0,1 % de un núcleo ni a 45 MB de RAM.
+
+Lo medí en diciembre de 2026 en este servidor: un AMD Ryzen 5 2600 de 2018 (6 núcleos, 12 hilos) con 16 GB de RAM. Nextcloud tiene dos cuentas, 172 MB en su directorio principal y unos 119 000 archivos en el disco USB montado como almacenamiento externo.
+
+Las cifras salen de los contadores de CPU de cada contenedor y del proceso `tailscaled` durante 17 horas de uso normal:
+
+```text
+Servicio                  CPU media (1 núcleo)   RAM
+nextcloud (Apache + PHP)  0,06 %                 ~230 MB
+nextcloud-cron            0,11 %                 ~10 MB (pico de 160 MB al ejecutar una tarea)
+nextcloud-db (PostgreSQL) 0,42 %                 ~115 MB
+nextcloud-redis           0,78 %                 ~12 MB
+tailscaled                0,07 %                 ~43 MB (pico de 50 MB)
+```
+
+Casi toda la memoria del contenedor `nextcloud` es caché de archivos que el kernel puede liberar; PHP y Apache ocupan unos 85 MB.
+
+El reposo dice poco de los peores momentos, así que también medí una tarea pesada: volver a escanear todos los archivos con `occ files:scan --all`. Recorrer 118 712 archivos y 9120 carpetas tardó 2 minutos y 13 segundos:
+
+```text
+Servicio                  CPU media (1 núcleo)   Pico de CPU   Pico de RAM
+nextcloud (Apache + PHP)  63 %                   ~100 %        ~430 MB
+nextcloud-db (PostgreSQL) 11 %                   41 %          ~80 MB
+nextcloud-redis           19 %                   45 %          ~8 MB
+```
+
+El contenedor `nextcloud` no pasó nunca de un núcleo: el escaneo corre en un solo proceso de PHP, así que los demás núcleos quedan libres para el resto del servidor.
+
+Lo que todavía no he medido:
+
+- **Tailscale moviendo archivos grandes.** WireGuard cifra cada paquete, así que su consumo de CPU crece con el tráfico. Las cifras de arriba son con la conexión casi en reposo.
+- **La generación de miniaturas** al subir muchas fotos desde el móvil, que suele ser lo más caro de Nextcloud.
+- **Varios clientes sincronizando a la vez.**
+
+Para comprobarlo en tu servidor:
+
+```bash
+docker stats --no-stream
+ps -C tailscaled -o rss,cputime,etime
+```
+
+Node Exporter solo da métricas de la máquina entera. Para guardar el historial de cada contenedor en Prometheus tendré que añadir cAdvisor.
 
 ---
 

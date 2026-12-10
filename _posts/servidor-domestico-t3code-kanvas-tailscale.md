@@ -265,4 +265,4 @@ Aunque la torre ya hace bastante más de lo que imaginaba cuando instalé Ubuntu
 
 Lo que empezó como una torre vieja para montar Nextcloud ha terminado convirtiéndose en mi entorno principal de desarrollo remoto. Y lo mejor es que todo corre bajo mi control, en casa, sin depender de nadie más.
 
-Si te interesa ver cómo empezó todo esto, tienes la primera parte en [Servidor doméstico con Docker, Tailscale y Nextcloud](/posts/servidor-personal-nextcloud-tailscale/). También cuento cómo controlar varios equipos en [monitorización de equipos y sesiones RDP](/posts/rdp-session-monitoring/) o cómo aprovechar hardware antiguo desde el teléfono con [un centro multimedia controlado con TV Remote](/posts/linux-tv-remote/).
+Si te interesa ver cómo empezó todo esto, tienes la primera parte en [Nextcloud con Tailscale en un PC viejo: servidor con Docker](/posts/servidor-personal-nextcloud-tailscale/). También cuento cómo controlar varios equipos en [monitorización de equipos y sesiones RDP](/posts/rdp-session-monitoring/) o cómo aprovechar hardware antiguo desde el teléfono con [un centro multimedia controlado con TV Remote](/posts/linux-tv-remote/).

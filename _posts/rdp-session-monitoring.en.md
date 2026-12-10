@@ -1,8 +1,8 @@
 ---
-title: "Monitoring computers and RDP sessions"
+title: "RDP session monitoring: who is using each Windows PC"
 section: "Infrastructure"
 language: "en"
-excerpt: "How to centralize the status of shared computers and distinguish local use from RDP sessions with PowerShell, FastAPI and SQLite."
+excerpt: "Monitor RDP and local sessions on shared Windows PCs with a PowerShell agent, a FastAPI service and SQLite: see which machines are free, busy or offline."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-09-17T10:00:00.000Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

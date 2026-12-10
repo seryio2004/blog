@@ -1,8 +1,8 @@
 ---
-title: "Forgejo packages: Python publishing, runners and CI/CD"
+title: "Forgejo CI/CD: Docker Compose runner and Python packages"
 section: "Forgejo"
 language: "en"
-excerpt: "Publish Python packages to the Forgejo package registry with Twine, install them with uv and automate tests and releases using Actions runners."
+excerpt: "Set up a Forgejo Actions runner with Docker Compose, test Python in CI and publish to the Forgejo package registry from a version tag, then install with uv."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-08-27T05:35:07.322Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

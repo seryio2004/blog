@@ -1,8 +1,8 @@
 ---
-title: "uv: gestor de paquetes y proyectos de Python"
+title: "uv frente a pip: gestor de paquetes y proyectos de Python"
 section: "Python"
 language: "es"
-excerpt: "Qué aporta uv frente a pip y cómo usarlo para entornos virtuales, dependencias, archivos de bloqueo y ejecución de proyectos."
+excerpt: "Qué aporta uv frente a pip y cómo usarlo: entornos virtuales, dependencias, uv.lock, versiones de Python, comandos de proyecto y su modo compatible con pip."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-08-20T05:35:07.322Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

@@ -265,4 +265,4 @@ Even though the tower already does far more than I expected when I first install
 
 What started as an old tower to host Nextcloud has turned into my main remote development environment. Best of all, everything runs under my own control, at home, without depending on anyone else.
 
-If you want to see how it started, read the first part in [Home server with Docker, Tailscale and Nextcloud](/en/posts/servidor-personal-nextcloud-tailscale/). I also wrote about tracking multiple machines in [computer and RDP session monitoring](/en/posts/rdp-session-monitoring/) and turning an old laptop into a [phone-controlled media center with TV Remote](/en/posts/linux-tv-remote/).
+If you want to see how it started, read the first part in [Nextcloud with Tailscale on an old PC: Docker home server](/en/posts/servidor-personal-nextcloud-tailscale/). I also wrote about tracking multiple machines in [computer and RDP session monitoring](/en/posts/rdp-session-monitoring/) and turning an old laptop into a [phone-controlled media center with TV Remote](/en/posts/linux-tv-remote/).

@@ -1,8 +1,8 @@
 ---
-title: "Versionar paquetes Python con SemVer, Git y PEP 440"
+title: "Versionar paquetes Python: PEP 440, SemVer y etiquetas Git"
 section: "Python"
 language: "es"
-excerpt: "Una guía práctica para versionar paquetes de Python con SemVer, etiquetas de Git y un changelog claro."
+excerpt: "Cómo versionar un paquete de Python: PEP 440 frente a SemVer, cuándo subir major, minor o patch, cómo etiquetar versiones en Git y llevar un changelog."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-08-26T05:35:07.322Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

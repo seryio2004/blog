@@ -1,8 +1,8 @@
 ---
-title: "Linux TV remote: control an old laptop from your phone"
+title: "Linux TV remote: turn your phone into a remote for a laptop"
 section: "Projects"
 language: "en"
-excerpt: "Build a Linux TV remote with an old laptop, FastAPI and ydotoold: open videos, move the mouse and control Chrome from your phone over Wi-Fi."
+excerpt: "Turn an old Linux laptop on your TV into a media center you control from your phone: a FastAPI web remote that opens YouTube or Netflix and moves the mouse."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-09-22T19:07:58.000Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

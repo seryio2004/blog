@@ -1,8 +1,8 @@
 ---
-title: "uv: Python package and project manager"
+title: "uv vs pip: Python package and project manager"
 section: "Python"
 language: "en"
-excerpt: "What uv adds to pip and how to use it for environments, dependencies, lock files and project commands."
+excerpt: "What uv adds over pip and how to use it: virtual environments, dependencies, uv.lock, Python versions and project commands, plus its pip-compatible mode."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-08-20T05:35:07.322Z"
 updatedDate: "2026-11-10T00:00:00.000Z"

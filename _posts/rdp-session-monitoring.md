@@ -1,8 +1,8 @@
 ---
-title: "Monitorización de equipos y sesiones RDP"
+title: "Monitorizar sesiones RDP: quién usa cada PC con Windows"
 section: "Infraestructura"
 language: "es"
-excerpt: "Cómo centralizar el estado de equipos compartidos y distinguir el uso local de las sesiones RDP con PowerShell, FastAPI y SQLite."
+excerpt: "Monitoriza sesiones RDP y locales en equipos Windows compartidos con un agente PowerShell, FastAPI y SQLite: qué equipos están libres, ocupados o desconectados."
 coverImage: "/assets/blog/editorial-cover.png"
 date: "2026-09-17T10:00:00.000Z"
 updatedDate: "2026-11-10T00:00:00.000Z"
