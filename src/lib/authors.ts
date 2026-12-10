@@ -7,7 +7,7 @@ type AuthorProfile = {
 const authorProfiles: Record<string, AuthorProfile> = {
   "sergio rodriguez": {
     slug: "sergio-rodriguez",
-    picture: "/assets/blog/authors/sergio-rodriguez.png",
+    picture: "/assets/blog/authors/sergio-ascii-blog.png",
     bio: {
       es: "Soy un apasionado de los sistemas embebidos, Linux y DevOps. Desarrollo aplicaciones, automatizo tareas y monto mi propia infraestructura. En Continuous Disintegration comparto lo que aprendo: guías prácticas, proyectos personales y los problemas que aparecen al llevar una idea a la práctica.",
       en: "I am passionate about embedded systems, Linux and DevOps. I build applications, automate tasks and run my own infrastructure. On Continuous Disintegration, I share what I learn: practical guides, personal projects and the problems that come up when putting an idea into practice.",
