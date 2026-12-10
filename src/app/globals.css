@@ -13,6 +13,11 @@
   --terminal-surface: #5e2750;
   --ubuntu-orange: #e95420;
   --white: #fbfaf4;
+  /* Depth: soft, diffuse shadows by height instead of hard offsets. */
+  --elevation-low: 0 1px 2px rgba(17, 17, 15, .06), 0 8px 20px -12px rgba(17, 17, 15, .28);
+  --elevation-dark: 0 1px 2px rgba(17, 17, 15, .1), 0 12px 28px -10px rgba(48, 10, 36, .38);
+  --elevation-float: 0 2px 4px rgba(17, 17, 15, .08), 0 20px 44px -14px rgba(17, 17, 15, .38);
+  --edge: 4px;
 }
 
 * { box-sizing: border-box; }
@@ -528,3 +533,13 @@ a { color: inherit; text-decoration: none; }
 .sampler-promo__display { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid #a8759d; color: var(--accent-on-dark); font: 700 10px/1.5 "Courier New", monospace; }
 .sampler-promo__hardware, .bass-promo__features { display: grid; gap: 7px; margin: 0; padding: 14px 0; border-block: 1px solid var(--line); list-style: none; font: 700 12px/1.5 "Courier New", monospace; }
 .sampler-promo__hardware li::before, .bass-promo__features li::before { content: "+ "; color: var(--accent); }
+
+/* Depth: soft elevation for boxes, a colored edge for the boxes that need a voice. */
+.hero-terminal, .orbit-terminal, .about-band, .rss-window { box-shadow: var(--elevation-dark); }
+.author-intro__portrait { box-shadow: var(--elevation-low); }
+.article-promo { box-shadow: var(--elevation-low); border-left: var(--edge) solid var(--accent); }
+.article-promo--rss, .article-promo--sampler { border-left-color: var(--ubuntu-orange); }
+.follow-menu__panel { box-shadow: var(--elevation-float); border-top: var(--edge) solid var(--accent); }
+.follow-menu--inline .follow-menu__panel { box-shadow: none; border-top-width: 1px; }
+.button { transition: background-color .16s, box-shadow .16s; }
+.button:hover { box-shadow: var(--elevation-low); }
