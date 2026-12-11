@@ -106,6 +106,8 @@ export function ArticleSidebar({ slug, locale, recommendations, children }: Prop
       <details
         className={`article-promo article-promo--${id}`}
         aria-label={label}
+        data-analytics="promo"
+        data-analytics-detail={id}
         open
         onToggle={(event) => {
           if (!event.currentTarget.open) closeWindow(id);

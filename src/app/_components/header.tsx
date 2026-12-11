@@ -23,7 +23,7 @@ export default function Header({ locale, alternateHref }: { locale: Locale; alte
           <div className="site-header__tools">
             <div className="language-switcher" aria-label={locale === "es" ? "Seleccionar idioma" : "Select language"}>
               <span aria-current="true">{locale.toUpperCase()}</span>
-              <Link href={alternateHref} hrefLang={locale === "es" ? "en" : "es"}>{locale === "es" ? "EN" : "ES"}</Link>
+              <Link href={alternateHref} hrefLang={locale === "es" ? "en" : "es"} data-analytics="lang_switch" data-analytics-detail={locale === "es" ? "en" : "es"}>{locale === "es" ? "EN" : "ES"}</Link>
             </div>
             <div className="site-header__status"><span className="status-led" /> {text.systemActive} <span className="site-header__version">/ V.01</span></div>
           </div>

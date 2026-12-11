@@ -2,11 +2,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "tsc --noEmit && next build --webpack && npm run check:seo",
+    "build": "tsc --noEmit && tsc --noEmit -p worker && npm run test:worker && next build --webpack && npm run check:seo",
     "check:seo": "python3 scripts/check_seo.py",
     "icons": "node scripts/build-icons.mjs",
     "seo:search-console": "python3 scripts/analyze_search_console.py",
-    "start": "next start"
+    "start": "next start",
+    "test:worker": "node --import tsx --test worker/*.test.ts",
+    "preview": "wrangler dev"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -20,6 +22,7 @@
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
     "@types/node": "^20.14.8",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
@@ -27,6 +30,8 @@
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.4",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
   }
 }

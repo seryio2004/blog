@@ -29,7 +29,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # wrangler 4 needs Node.js 22.12 or later.
+          node-version: 22
           cache: npm
 
       - name: Instalar dependencias

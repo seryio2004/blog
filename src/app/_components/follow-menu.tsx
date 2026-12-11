@@ -16,9 +16,9 @@ export function FollowMenu({ locale, inline = false }: { locale: Locale; inline?
     ? { follow: "Sígueme", label: "Dónde seguirme y contactar", title: "Nos vemos por aquí", rss: "Artículos en tu lector de feeds", email: "Correo", emailNote: "Escríbeme directamente", soon: "Próximamente" }
     : { follow: "Follow me", label: "Where to follow and contact me", title: "Find me here", rss: "Articles in your feed reader", email: "Email", emailNote: "Write to me directly", soon: "Coming soon" };
   const links = [
-    { name: "RSS", icon: "RSS", note: text.rss, href: routes(locale).rss },
-    { name: text.email, icon: "@", note: text.emailNote, href: `mailto:${siteAuthorEmail}` },
-    { name: "X", icon: "X", note: siteAuthorX, href: siteAuthorXUrl },
+    { key: "rss", name: "RSS", icon: "RSS", note: text.rss, href: routes(locale).rss },
+    { key: "email", name: text.email, icon: "@", note: text.emailNote, href: `mailto:${siteAuthorEmail}` },
+    { key: "x", name: "X", icon: "X", note: siteAuthorX, href: siteAuthorXUrl },
   ];
 
   useEffect(() => {
@@ -42,13 +42,13 @@ export function FollowMenu({ locale, inline = false }: { locale: Locale; inline?
   return (
     <details ref={menu} className={`follow-menu${inline ? " follow-menu--inline" : ""}`}>
       <summary>{text.follow}<span aria-hidden="true">＋</span></summary>
-      <nav className="follow-menu__panel" aria-label={text.label}>
+      <nav className="follow-menu__panel" aria-label={text.label} data-analytics="follow">
         <p className="follow-menu__title">{text.title}</p>
         <ul>
-          {links.map((link) => <li key={link.name}><a href={link.href} target={link.href.startsWith("https://") ? "_blank" : undefined} rel={link.href.startsWith("https://") ? "noreferrer" : undefined}>
+          {links.map((link) => <li key={link.name}><a href={link.href} data-analytics-detail={link.key} target={link.href.startsWith("https://") ? "_blank" : undefined} rel={link.href.startsWith("https://") ? "noreferrer" : undefined}>
             <span className="follow-menu__icon" aria-hidden="true">{link.icon}</span><span><strong>{link.name}</strong><small>{link.note}</small></span><span aria-hidden="true">↗</span>
           </a></li>)}
-          {upcomingChannels.map((channel) => <li key={channel.name}>{channel.href ? <a href={channel.href} target="_blank" rel="noreferrer"><span className="follow-menu__icon" aria-hidden="true">{channel.icon}</span><span><strong>{channel.name}</strong></span><span aria-hidden="true">↗</span></a> : <div className="follow-menu__upcoming" aria-disabled="true"><span className="follow-menu__icon" aria-hidden="true">{channel.icon}</span><span><strong>{channel.name}</strong><small>{text.soon}</small></span><span aria-hidden="true">…</span></div>}</li>)}
+          {upcomingChannels.map((channel) => <li key={channel.name}>{channel.href ? <a href={channel.href} data-analytics-detail={channel.name.toLowerCase()} target="_blank" rel="noreferrer"><span className="follow-menu__icon" aria-hidden="true">{channel.icon}</span><span><strong>{channel.name}</strong></span><span aria-hidden="true">↗</span></a> : <div className="follow-menu__upcoming" aria-disabled="true"><span className="follow-menu__icon" aria-hidden="true">{channel.icon}</span><span><strong>{channel.name}</strong><small>{text.soon}</small></span><span aria-hidden="true">…</span></div>}</li>)}
         </ul>
       </nav>
     </details>
