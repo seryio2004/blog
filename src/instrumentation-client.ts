@@ -1,25 +1,27 @@
 // First-party analytics for the blog. Runs once, before hydration, on every
-// page (Next.js `instrumentation-client` convention) and sends small beacons to
-// the Worker at /a/e (worker/index.ts), which stores them in Workers Analytics
-// Engine. No cookies; nothing is stored in the browser except the opt-out flag.
+// page (Next.js `instrumentation-client` convention) and sends small hits to the
+// Worker at /api/v (worker/metrics.ts), which only keeps daily counters. No
+// cookies; nothing is stored in the browser except the opt-out flag. Browsers
+// that ask not to be tracked (Do Not Track, Global Privacy Control) send nothing.
 //
 // What it sends:
-// - pageview: every full page load and every client-side navigation.
+// - a pageview for every full page load and every client-side navigation.
 // - read: 25/50/75/100 % of an article scrolled through, once per pageview.
 // - engaged: seconds the page was visible, when the reader leaves it.
 // - clicks on elements marked with data-analytics="<event>" (optional
 //   data-analytics-detail), outbound links ("outbound") and code copy buttons.
+//   New event names must also be added to worker/metrics.ts.
 //
 // Opt out on a device (for your own visits): open any page with ?analytics=off.
 // ?analytics=on turns it back on.
 
-const ENDPOINT = "/a/e";
+const ENDPOINT = "/api/v";
 const OPT_OUT_KEY = "analytics:off";
 const SEND_HOSTS = ["continuousdisintegration.com", "www.continuousdisintegration.com", "localhost", "127.0.0.1"];
 const READ_MARKS = [25, 50, 75, 100];
 const MAX_ENGAGED_SECONDS = 30 * 60;
-
-type Payload = { e?: string; p?: string; l?: string; r?: string; q?: string; d?: string; v?: number; k?: "load" | "nav" };
+const EXTERNAL_HOST = /^[a-z0-9.-]+\.[a-z][a-z0-9-]*$/;
+const UTM_VALUE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 
 const debug = process.env.NODE_ENV !== "production";
 let enabled = false;
@@ -47,23 +49,27 @@ function localeOf(pathname: string): string {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "es";
 }
 
-function send(payload: Payload) {
+function send(hit: Record<string, string | number | undefined>) {
   if (!enabled) return;
-  const body = JSON.stringify({ p: path, l: localeOf(path), ...payload });
   if (debug) {
-    console.debug("[analytics]", JSON.parse(body));
+    console.debug("[analytics]", hit);
     return;
   }
   try {
-    if (navigator.sendBeacon?.(ENDPOINT, body)) return;
-    void fetch(ENDPOINT, { method: "POST", body, keepalive: true, credentials: "omit" }).catch(() => {});
+    void fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(hit),
+      keepalive: true,
+      credentials: "omit",
+    }).catch(() => {});
   } catch {
     // Analytics must never break the page.
   }
 }
 
 function track(event: string, detail?: string, value?: number) {
-  send({ e: event, d: detail, v: value });
+  send({ path, event, detail: detail?.slice(0, 160), value });
 }
 
 // Time on page -------------------------------------------------------------
@@ -86,6 +92,7 @@ function onScroll() {
     scrollQueued = false;
     // During a client-side navigation the old page is still on screen.
     if (trimSlash(location.pathname) !== trimSlash(path)) return;
+    if (!/^(\/en)?\/posts\/./.test(path)) return;
     const article = document.querySelector<HTMLElement>("main article");
     if (!article) return;
     const box = article.getBoundingClientRect();
@@ -114,8 +121,7 @@ function onClick(event: MouseEvent) {
   if (!control) return;
 
   if (control.matches("[data-code-copy]")) {
-    const label = control.closest("[data-code-block]")?.querySelector("[data-code-language]")?.textContent?.trim().toLowerCase();
-    track("code_copy", label === "código" ? "code" : label === "texto" ? "text" : label);
+    track("code_copy");
     return;
   }
 
@@ -134,10 +140,31 @@ function onClick(event: MouseEvent) {
 
 // Pageviews ----------------------------------------------------------------
 
-function pageview(url: URL, kind: "load" | "nav", referrer: string) {
+function hostOf(url: string): string {
+  try {
+    const host = new URL(url).hostname;
+    return host.length <= 160 && EXTERNAL_HOST.test(host) ? host : "";
+  } catch {
+    return "";
+  }
+}
+
+function pageview(url: URL, referrer: string) {
   path = url.pathname;
   readMarks = new Set();
-  send({ q: url.search, r: referrer, k: kind });
+  const language = (navigator.language || "").toLowerCase().split("-")[0];
+  const hit: Record<string, string> = {
+    path,
+    device: matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop",
+    language: /^[a-z]{2,3}$/.test(language) ? language : "und",
+  };
+  const host = hostOf(referrer);
+  if (host) hit.referrer = host;
+  for (const field of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const value = url.searchParams.get(field)?.toLowerCase();
+    if (value && UTM_VALUE.test(value)) hit[field] = value;
+  }
+  send(hit);
   // Measure the new article once it is on screen (client navigations render later).
   for (const delay of [0, 500, 1500, 4000]) setTimeout(onScroll, delay);
 }
@@ -151,24 +178,38 @@ export function onRouterTransitionStart(href: string) {
     // Spanish and English have separate root layouts: switching language is a
     // full page load, which counts its own pageview.
     if (localeOf(url.pathname) !== localeOf(path)) return;
-    pageview(url, "nav", location.origin + path);
+    pageview(url, location.origin);
   } catch {
     // ignore
   }
 }
 
+function start() {
+  enabled = true;
+  visibleSince = document.visibilityState === "visible" ? performance.now() : 0;
+  pageview(new URL(location.href), document.referrer);
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("click", onClick, { capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushEngaged();
+    else visibleSince = performance.now();
+  });
+  addEventListener("pagehide", flushEngaged);
+  // Back/forward restores the page from memory without loading it again.
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) pageview(new URL(location.href), location.origin);
+  });
+}
+
 try {
-  enabled = SEND_HOSTS.includes(location.hostname) && !optedOut();
-  if (enabled) {
-    visibleSince = document.visibilityState === "visible" ? performance.now() : 0;
-    pageview(new URL(location.href), "load", document.referrer);
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("click", onClick, { capture: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") flushEngaged();
-      else visibleSince = performance.now();
-    });
-    addEventListener("pagehide", flushEngaged);
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  const doc = document as Document & { prerendering?: boolean };
+  const excluded = nav.webdriver || nav.globalPrivacyControl || nav.doNotTrack === "1";
+  // optedOut() goes first: it also saves the ?analytics=off choice.
+  if (!optedOut() && !excluded && SEND_HOSTS.includes(location.hostname)) {
+    // A page rendered in advance counts only if the reader opens it.
+    if (doc.prerendering) doc.addEventListener("prerenderingchange", start, { once: true });
+    else start();
   }
 } catch {
   // Analytics must never break the page.

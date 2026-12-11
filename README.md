@@ -180,15 +180,14 @@ layouts raíz, el 404 global está en
 
 El blog se publica solo en Cloudflare. [`wrangler.jsonc`](./wrangler.jsonc)
 publica la exportación estática de `out/` en la raíz del Worker. El código del
-Worker ([`worker/`](./worker/)) solo se ejecuta para `/a/*` (la analítica); el
+Worker ([`worker/`](./worker/)) solo se ejecuta para `/api/*` (las métricas); el
 resto de peticiones las sirve Static Assets directamente. El workflow
 [`deploy.yml`](./.github/workflows/deploy.yml) ejecuta `npm ci`,
 `npm run build` y el despliegue en cada push a `main`. Las redirecciones 301
 están en [`public/_redirects`](./public/_redirects).
 
 El workflow necesita los secretos `CLOUDFLARE_API_TOKEN` y
-`CLOUDFLARE_ACCOUNT_ID` para publicar, y `ANALYTICS_SALT` para la analítica
-(ver abajo).
+`CLOUDFLARE_ACCOUNT_ID` para publicar.
 
 Para probar el sitio compilado con el Worker en local:
 
@@ -197,33 +196,37 @@ npm run build
 npm run preview   # http://localhost:8787
 ```
 
-### Analítica propia (Workers Analytics Engine + Grafana)
+### Métricas propias
 
-[`src/instrumentation-client.ts`](./src/instrumentation-client.ts) envía al
-Worker (`POST /a/e`) las páginas vistas, el % de lectura de cada artículo, el
-tiempo visible en la página y los clics en elementos marcados con
-`data-analytics="<evento>"` (y opcionalmente `data-analytics-detail`), en
-enlaces externos y en los botones de copiar código. El Worker descarta bots y
-peticiones de otros dominios y guarda cada evento en el dataset
-`blog_analytics` de Workers Analytics Engine. No usa cookies ni guarda IPs: los
-visitantes únicos se cuentan con un hash diario de IP + navegador con una sal
-secreta. La disposición de columnas está documentada en
-[`worker/collect.ts`](./worker/collect.ts).
+Funcionan igual que las de elpejae.com y se ven en el panel privado
+(`panel-metricas`), en la fuente «Mis métricas» del blog.
 
-- **Sal secreta:** crea el secreto del repositorio `ANALYTICS_SALT` con el
-  resultado de `openssl rand -hex 32`. El workflow lo sube con cada despliegue.
+[`src/instrumentation-client.ts`](./src/instrumentation-client.ts) envía a
+`POST /api/v` las páginas vistas, el % de lectura de cada artículo, el tiempo
+visible y los clics en elementos marcados con `data-analytics="<evento>"` (y
+opcionalmente `data-analytics-detail`), en enlaces externos y en los botones de
+copiar código. El Worker descarta bots, peticiones de otros dominios y páginas
+que no existen, y suma contadores diarios en un Durable Object con SQLite.
+
+No usa cookies ni guarda IPs ni visitas sueltas. Los visitantes únicos se
+cuentan con un hash de IP + navegador cuya clave aleatoria se borra cada día.
+Los navegadores con «No rastrear» o Global Privacy Control no se cuentan. Los
+recuentos se conservan 90 días.
+
+- **Leer los datos:** `GET /api/s?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` con
+  `Authorization: Bearer <clave>`. La clave está en el `.env` del panel
+  (`BLOG_STATS_KEY`); aquí solo se guarda su SHA-256, en `STATS_KEY_SHA256` de
+  [`wrangler.jsonc`](./wrangler.jsonc). Para cambiarla, genera otra con
+  `openssl rand -hex 32`, ponla en el panel y actualiza el hash con
+  `printf %s "<clave>" | sha256sum`.
+- **Añadir un evento:** márcalo con `data-analytics` y añádelo también a
+  `PAGE_EVENTS` o `DETAIL_EVENTS` en [`worker/metrics.ts`](./worker/metrics.ts).
 - **Excluir tus visitas:** abre cualquier página con `?analytics=off` en cada
   navegador o móvil que uses (`?analytics=on` lo deshace).
-- **Ver los datos:** el panel de Grafana y su fuente de datos están en
-  [`analytics/grafana/`](./analytics/grafana/).
-- **Depurar en local:** con `npm run preview`, la cabecera `X-Analytics` de cada
-  petición a `/a/e` indica qué se guardaría o por qué se descarta.
-- Analytics Engine guarda los datos 90 días (plan gratuito: 100.000 eventos y
-  10.000 consultas al día).
 
 ### Cloudflare Web Analytics
 
-Convive con la analítica propia. Se usa Cloudflare Web Analytics (sin cookies). Crea el sitio en el panel de
+Convive con las métricas propias. Se usa Cloudflare Web Analytics (sin cookies). Crea el sitio en el panel de
 Cloudflare (**Analytics & Logs → Web Analytics → Add a site**), copia el token
 del fragmento JavaScript y guárdalo como **variable** del repositorio
 `CF_WEB_ANALYTICS_TOKEN` (Settings → Secrets and variables → Actions →

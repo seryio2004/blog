@@ -3,7 +3,7 @@
   "name": "blog",
   "compatibility_date": "2026-09-18",
 
-  // Only the analytics endpoint (/a/*) runs the Worker first. Everything else
+  // Only the metrics endpoints (/api/*) run the Worker first. Everything else
   // is served straight from Static Assets (with _redirects and trailing slashes).
   "main": "./worker/index.ts",
 
@@ -11,16 +11,22 @@
     "directory": "./out",
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/a/*"]
+    "run_worker_first": ["/api/*"]
   },
 
-  // Visits and events for the Grafana dashboard (analytics/grafana).
-  "analytics_engine_datasets": [
-    { "binding": "STATS", "dataset": "blog_analytics" }
+  // Daily counters for the private metrics panel, as in elpejae.com.
+  "durable_objects": {
+    "bindings": [
+      { "name": "METRICS", "class_name": "Metrics" }
+    ]
+  },
+  "migrations": [
+    { "tag": "metrics-v1", "new_sqlite_classes": ["Metrics"] }
   ],
 
+  // SHA-256 of the key that reads GET /api/s. The key itself is in the panel's .env.
   "vars": {
-    "ALLOWED_HOSTS": "continuousdisintegration.com,www.continuousdisintegration.com"
+    "STATS_KEY_SHA256": "54b953b771e2b186d3c38acaa730e580edf8d1e8a19395d17b408e5ddad0d8b4"
   },
 
   "routes": [
