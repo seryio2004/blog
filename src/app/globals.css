@@ -67,8 +67,8 @@ a { color: inherit; text-decoration: none; }
 .hero-terminal__bar i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border: 1px solid var(--accent-on-dark); border-radius: 50%; }
 .hero-terminal__bar i:first-child { background: var(--ubuntu-orange); }
 .hero-terminal__body { min-height: 490px; padding: 27px 30px; font: 12px/1.55 "Courier New", monospace; }
-.hero-terminal__prompt { margin: 0; color: var(--accent-on-dark); }.hero-terminal__cursor { animation: blink 1s steps(1) infinite; }
-.hero-terminal__ascii { display: flex; flex-direction: column; width: fit-content; max-width: 100%; margin: 22px auto 24px; overflow: hidden; font: 700 clamp(4.6px, 1.35vw, 7.6px)/1.42 "Courier New", monospace; letter-spacing: .02em; white-space: pre; }
+.hero-terminal__prompt { margin: 0; color: var(--accent-on-dark); font-size: 15px; font-weight: 700; letter-spacing: .03em; }.hero-terminal__cursor { animation: blink 1s steps(1) infinite; }
+.hero-terminal__ascii { display: flex; flex-direction: column; width: fit-content; max-width: 100%; margin: 20px auto 22px; overflow: hidden; font: 700 clamp(3.3px, .92vw, 5.8px)/1.08 "Courier New", monospace; letter-spacing: 0; white-space: pre; }
 .hero-terminal__ascii-line { display: block; }
 .hero-terminal__ascii-dim { color: #9a6592; }
 .hero-terminal__ascii-mid { color: var(--accent-on-dark); }
